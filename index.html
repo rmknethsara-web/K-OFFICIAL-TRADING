@@ -1,0 +1,589 @@
+Hari machan, *Welcome Voice eka add karala full code eka* aluthenma hadala dunna! 🔊🔥
+
+Dan site eka open karala *ENTER WEBSITE →* click karama:
+> *"Welcome to K Official Trading. Trade Smart. Stay Focused."* kiyala voice ekakin kiyanawa.
+
+Meka copy karala `index.html` widihata save karanna.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K OFFICIAL TRADING</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
+:root{--bg:#090b0e;--panel:#11151b;--line:#252c35;--red:#ff3548;--green:#37e58b;--white:#f4f6f9;--muted:#87919f;--gold:#e8bd64}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b0e;color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.78)),url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=80") center/cover;z-index:0;pointer-events:none}
+.layout{position:relative;z-index:1}
+.sidebar{background:rgba(9,13,19,.88)}
+.topbar{background:rgba(13,17,23,.85)}
+.stat,.box,.trade-card,.course-card,.formbox{background:rgba(17,21,27,.85)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d1117;border-right:1px solid var(--line);padding:25px 15px;position:fixed;top:0;bottom:0;left:0;display:flex;flex-direction:column;z-index:10;overflow-y:auto}
+.brand{font-size:20px;font-weight:900;padding:5px 12px 30px;color:white}
+.brand span{color:var(--red)}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+.menu-title{font-size:10px;color:#596575;letter-spacing:2px;padding:12px}
+.menu button{width:100%;padding:13px 14px;margin:3px 0;border:0;border-radius:8px;text-align:left;background:transparent;color:#aeb8c5;font-size:13px}
+.menu button:hover,.menu button.active{background:#202932;color:var(--green)}
+.menu button span{display:inline-block;width:27px}
+.sidebar-bottom{margin-top:auto;padding:15px 12px;color:var(--muted);font-size:11px}
+.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
+.topbar{height:75px;padding:0 30px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#0d1117;position:sticky;top:0;z-index:5}
+.ticker{background:linear-gradient(90deg,#ff3548,#e8bd64,#37e58b);color:#000;overflow:hidden;white-space:nowrap;padding:7px 0;font-weight:800;font-size:12px;position:relative;z-index:6}
+.ticker span{display:inline-block;animation:scroll 22s linear infinite}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.topbar h3{font-size:15px}.topbar p{font-size:11px;color:var(--muted);margin-top:4px}
+.status{color:var(--green);font-size:11px}
+.content{padding:30px;max-width:1450px;margin:auto}
+.page{display:none}.page.active{display:block}
+.welcome{padding:35px;border:1px solid #35252a;border-radius:15px;margin-bottom:25px;position:relative;overflow:hidden}
+.welcome::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),transparent),url("https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=1200&q=80") center/cover;z-index:-1}
+.welcome .tag{color:var(--red);letter-spacing:3px;font-size:10px}
+.welcome h1{font-size:clamp(27px,4vw,43px);margin:13px 0}
+.welcome h1 span{color:var(--green)}
+.welcome p{color:var(--muted);font-size:13px}
+.btn{padding:11px 17px;border:0;border-radius:7px;background:var(--red);color:white;font-weight:bold;margin:8px 5px 0 0}
+.btn.green{background:var(--green);color:#000}.btn.secondary{background:#242c36;color:white}.btn.gold{background:var(--gold);color:#000}.btn.small{padding:7px 10px;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}
+.stat,.box,.trade-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:19px}
+.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:25px;margin-top:10px}
+.green-text{color:var(--green)}.red-text{color:var(--red)}.muted{color:var(--muted)}.gold-text{color:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 0 15px;flex-wrap:wrap}
+.section-head h2{font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.trade-card h3{font-size:17px;margin-bottom:8px}.trade-card p{color:var(--muted);font-size:12px;margin:7px 0}
+.trade-card img,.trade-card video{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:10px;background:#000}
+.badge{display:inline-block;padding:5px 9px;border-radius:5px;background:#123425;color:var(--green);font-size:10px;font-weight:bold}
+.badge.short,.badge.loss{background:#381b22;color:#ff7783}.badge.running{background:#302b17;color:#f4d66a}.badge.vip{background:#3a2f10;color:var(--gold)}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:550px;font-size:12px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);background:#151b22}td{color:#dce2e9}
+.formbox{max-width:750px;background:var(--panel);padding:22px;border:1px solid var(--line);border-radius:12px;margin:18px 0}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:11px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;background:#090e14;border:1px solid #303b48;padding:12px;color:white;border-radius:6px;margin-top:5px}
+textarea{min-height:90px}
+.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:10px}
+.course-card{padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.course-card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+.course-card h3{margin:13px 0;color:var(--green)}.course-card p{font-size:12px;color:var(--muted)}.course-card .number{font-size:30px;color:#343d49;font-weight:bold}
+.mobile-menu{display:none}
+footer{text-align:center;color:#647080;font-size:11px;padding:25px}
+.hero-banner{height:180px;border-radius:15px;overflow:hidden;position:relative;margin-bottom:20px;border:1px solid var(--line)}
+.hero-banner img{width:100%;height:100%;object-fit:cover}
+.hero-banner div{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),transparent);display:flex;flex-direction:column;justify-content:center;padding:28px}
+.hero-banner h2{font-size:26px}.hero-banner p{color:var(--green);font-weight:700;margin-top:6px}
+@media(max-width:950px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.sidebar{width:260px;left:-270px;transition:.25s}.sidebar.open{left:0}.main{margin-left:0;width:100%}.topbar{height:65px;padding:0 15px}.mobile-menu{display:block;background:#202932;color:white;border:0;padding:9px 12px;border-radius:6px}.content{padding:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formgrid{grid-template-columns:1fr}}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px}
+.gallery-item{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.gallery-item img,.gallery-item video{width:100%;height:180px;object-fit:cover;display:block;background:#000}
+.gallery-info{padding:13px}
+#kotIntro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#050507;transition:opacity 1s ease,visibility 1s ease}
+#kotIntro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.intro-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.8),rgba(35,5,10,.55),rgba(0,0,0,.9))}
+.intro-content{position:relative;z-index:2;text-align:center;padding:25px}
+.intro-logo{font-size:clamp(65px,15vw,110px);font-weight:900;letter-spacing:5px;color:#fff;text-shadow:0 0 30px #ff3548;animation:logoGlow 2s infinite}
+@keyframes logoGlow{0%,100%{text-shadow:0 0 30px #ff3548}50%{text-shadow:0 0 50px #e8bd64}}
+.intro-line{width:100px;height:3px;background:linear-gradient(90deg,#ff3548,#e8bd64);margin:15px auto}
+.intro-content h2{color:#e8bd64;letter-spacing:5px;font-size:clamp(15px,3vw,23px);margin:15px 0}
+.intro-content p{color:#c0b9b9;letter-spacing:3px;font-size:11px}
+.intro-enter{margin-top:35px;padding:15px 35px;border:1px solid #d7ad58;background:linear-gradient(135deg,#a87925,#e7c477);color:#080808;font-weight:900;letter-spacing:2px;border-radius:4px;cursor:pointer}
+.intro-sound{position:absolute;bottom:25px;right:25px;z-index:3;background:#171717;color:#e8bd64;border:1px solid #80652f;padding:10px 15px;border-radius:5px;cursor:pointer}
+#authPage{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;padding:15px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.88)),url("https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=1200&q=80") center/cover;overflow-y:auto}
+.auth-box{background:rgba(17,21,27,.95);padding:30px;width:400px;max-width:100%;border-radius:16px;border:1px solid #35252a;margin:20px 0}
+.auth-box img{width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+.auth-box h2{text-align:center;letter-spacing:2px;margin-bottom:5px}.auth-box h2 span{color:var(--red)}
+.auth-box p{text-align:center;color:var(--muted);font-size:12px;margin-bottom:15px}
+.auth-box input{margin-bottom:10px}
+.auth-box button{width:100%;padding:13px;background:var(--green);border:none;font-weight:900;cursor:pointer;border-radius:8px;color:#000;margin-top:5px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}.auth-tabs button{flex:1}.auth-tabs button.inactive{background:#242c36!important;color:#fff!important}
+.auth-link{margin-top:14px;text-align:center;font-size:13px;color:var(--green);cursor:pointer}
+#authMessage{min-height:20px;text-align:center;font-size:13px;margin:8px 0}
+.auth-error{color:#ff7783}.auth-success{color:var(--green)}
+#forgotBtn{background:none!important;color:#888!important;font-size:12px}
+.user-chip{display:flex;align-items:center;gap:10px;background:#171d25;border:1px solid var(--line);padding:6px 12px;border-radius:20px;font-size:12px}
+.admin-badge{background:#FFD700;color:#000;font-size:10px;padding:3px 8px;border-radius:10px;font-weight:900}
+body.kot-locked .layout{filter:blur(2px);pointer-events:none}
+.progress{height:10px;background:#222a33;border-radius:10px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--green);width:0%}
+.disclaimer{background:#1a1408;border:1px solid #4a3a10;border-radius:10px;padding:16px;font-size:12px;color:#e8bd64;margin:20px 0}
+.vip-card{border:2px solid var(--gold)!important}
+.quiz-opt{display:block;width:100%;text-align:left;background:#090e14;border:1px solid #303b48;color:#fff;padding:12px;border-radius:8px;margin:8px 0;cursor:pointer}
+.admin-box{border:2px solid var(--gold);background:#151208}
+.answer-box{background:#123425;border:1px solid #1e5a38;border-radius:8px;padding:12px;margin-top:10px}
+.del-btn{background:#ff3548;color:#fff;border:none;padding:7px 10px;border-radius:6px;font-size:11px;cursor:pointer}
+/* SIDE RUNNING ANIMATION */
+.side-run{position:fixed;top:0;bottom:0;width:45px;z-index:2;overflow:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,53,72,.12),rgba(55,229,139,.12));border-left:1px solid #252c35;border-right:1px solid #252c35}
+.side-run.left{left:0}.side-run.right{right:0}
+.side-run span{writing-mode:vertical-rl;font-size:13px;font-weight:900;letter-spacing:6px;color:#e8bd64;white-space:nowrap;animation:sideRun 12s linear infinite}
+.side-run.right span{animation-direction:reverse;color:#37e58b}
+@keyframes sideRun{0%{transform:translateY(100vh)}100%{transform:translateY(-100vh)}}
+.coin{position:fixed;z-index:1;pointer-events:none;font-size:28px;opacity:.7;animation:coinFall 7s linear infinite}
+.coin.c1{left:8%;animation-delay:0s}.coin.c2{left:88%;animation-delay:2s}.coin.c3{left:50%;animation-delay:4s;font-size:20px}
+@keyframes coinFall{0%{top:-50px;transform:rotate(0deg);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{top:100vh;transform:rotate(360deg);opacity:0}}
+@media(max-width:650px){.side-run{width:28px}.side-run span{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="ticker"><span>🚀 K OFFICIAL &nbsp;|&nbsp; CONTACT 0754752268 &nbsp;|&nbsp; TRADE WITH DISCIPLINE &nbsp;|&nbsp; KOT VIP SIGNALS LIVE &nbsp;|&nbsp; TRADE SMART. STAY FOCUSED. &nbsp;|&nbsp;</span></div>
+
+<!-- SIDE RUNNING ANIMATION -->
+<div class="side-run left"><span>🚀 KOT • TRADE SMART • STAY FOCUSED • BTC • ETH • GOLD •</span></div>
+<div class="side-run right"><span>💰 VIP SIGNALS LIVE • K OFFICIAL TRADING • DISCIPLINE • PATIENCE •</span></div>
+<div class="coin c1">🪙</div><div class="coin c2">💰</div><div class="coin c3">🪙</div>
+
+<div id="kotIntro"><video class="intro-video" autoplay muted loop playsinline><source src="kot-intro.mp4" type="video/mp4"></video><div class="intro-overlay"></div><div class="intro-content"><div class="intro-logo">K<span>OT.</span></div><div class="intro-line"></div><h2>WELCOME TO</h2><h2>K OFFICIAL TRADING</h2><p></p><button class="intro-enter" onclick="enterKOT()">ENTER WEBSITE → 🔊</button><p style="margin-top:12px;font-size:10px">🔊 THANK YOU  FOR LOGING</p></div><button class="intro-sound" onclick="toggleIntroSound()" id="soundBtn">♫ SOUND OFF</button><audio id="kotMusic" loop><source src="kot-music.mp3" type="audio/mpeg"></audio></div>
+
+<div id="authPage"><div class="auth-box"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80"><h2>K<span>OT.</span> <span id="authTitleText">LOGIN</span></h2><p id="authSub">Login to access K Official Trading</p><div class="auth-tabs"><button type="button" id="tabLoginBtn" onclick="showLoginTab()">LOGIN</button><button type="button" id="tabSignupBtn" class="inactive" onclick="showSignupTab()">SIGN UP</button></div><div id="authMessage"></div><form id="loginForm"><label>Email</label><input id="loginEmail" type="email" required><label>Password</label><input id="loginPassword" type="password" required><button type="submit">LOGIN →</button><button type="button" id="forgotBtn">Forgot Password?</button><div class="auth-link" onclick="showSignupTab()">Don't have an account? Create Account →</div></form><form id="signupForm" style="display:none"><label>Full Name</label><input id="signupName" type="text" required><label>Email</label><input id="signupEmail" type="email" required><label>Password</label><input id="signupPassword" type="password" required><label>Confirm Password</label><input id="confirmPassword" type="password" required><button type="submit">CREATE ACCOUNT 🚀</button><div class="auth-link" onclick="showLoginTab()">Already have an account? Login →</div></form><p id="firebaseStatus" style="font-size:11px;color:#888;margin-top:10px;text-align:center">Connecting...</p></div></div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar"><div class="brand">K<span>OT.</span><small>OFFICIAL TRADING</small></div>
+<div class="menu">
+<p class="menu-title">MAIN MENU</p>
+<button class="active" data-tab="overview"><span>◈</span> Overview</button>
+<button data-tab="signals"><span>↗</span> Live Signals</button>
+<button data-tab="history"><span>◷</span> Signal History</button>
+<button data-tab="results"><span>▤</span> Trading Results</button>
+<button data-tab="performance"><span>📈</span> Performance</button>
+<button data-tab="market"><span>📊</span> Market Overview</button>
+<button data-tab="calendar"><span>🗓</span> Economic Calendar</button>
+<button data-tab="gallery"><span>▧</span> Gallery & Videos</button>
+<p class="menu-title">MY TRADING</p>
+<button data-tab="journal"><span>📓</span> My Trade Journal</button>
+<button data-tab="calculator"><span>🧮</span> Risk Calculator</button>
+<button data-tab="quiz"><span>🏅</span> Quiz & Badges</button>
+<p class="menu-title">LEARNING CENTER</p>
+<button data-tab="analysis"><span>⌁</span> Market Analysis</button>
+<button data-tab="courses"><span>▣</span> Courses</button>
+<button data-tab="learning"><span>🎓</span> Learning Center</button>
+<button data-tab="vip"><span>👑</span> VIP Membership</button>
+<button data-tab="leaderboard"><span>🏆</span> Leaderboard</button>
+<button data-tab="notifications"><span>🔔</span> Notifications</button>
+<button data-tab="ask"><span>💬</span> Ask Admin</button>
+<button data-tab="poll"><span>🗳</span> Vote / Poll</button>
+<p class="menu-title">ACCOUNT</p>
+<button data-tab="profile"><span>♙</span> My Account</button>
+<button data-tab="adminLogin"><span>⚙</span> Admin Login</button>
+</div>
+<div class="sidebar-bottom">K OFFICIAL TRADING<br><br><button class="btn small" onclick="speakWelcome()" style="background:#242c36;width:100%;margin-bottom:8px">🔊 Play Welcome Voice</button><button onclick="kotLogout()" style="background:#ff3548;color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:700;width:100%">🚪 Logout</button></div></aside>
+
+<main class="main">
+<div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" onclick="toggleMenu()">☰</button><div><h3 id="pageTitle">Overview</h3><p>Welcome to your trading terminal</p></div></div><div style="display:flex;align-items:center;gap:10px"><button class="btn small" onclick="speakWelcome()" style="background:#242c36">🔊 Welcome</button><div class="user-chip" id="userChip" style="display:none"><span>👤</span><div><b id="topUserName">Trader</b> <span id="topAdminBadge" class="admin-badge" style="display:none">ADMIN 👑</span><br><small id="topUserEmail" style="color:#87919f"></small></div></div><div class="status">● SYSTEM ONLINE</div></div></div>
+
+<div class="content">
+
+<section class="page active" id="overview">
+<div class="hero-banner"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&q=80"><div><h2>🔥 TODAY'S HOT SIGNAL</h2><p id="heroSignal">Check Live Signals • Admin Live</p></div></div>
+<div class="welcome"><p class="tag">K OFFICIAL TRADING COMMUNITY</p><h1>WELCOME TO YOUR<br><span>TRADING TERMINAL.</span></h1><p>Explore signals, analyse market and improve knowledge.</p><button class="btn green" onclick="openTab('signals')">Explore Signals →</button><button class="btn secondary" onclick="openTab('courses')">Learn Trading</button><button class="btn gold" onclick="openTab('gallery')">Gallery & Videos →</button><button class="btn secondary" onclick="speakWelcome()">🔊 Hear Welcome</button></div>
+<div class="grid"><div class="stat"><small>TOTAL SIGNALS</small><strong id="totalSignals">0</strong></div><div class="stat"><small>PROFIT RESULTS</small><strong class="green-text" id="totalWins">0</strong></div><div class="stat"><small>LOSS RESULTS</small><strong class="red-text" id="totalLoss">0</strong></div><div class="stat"><small>MY WIN RATE</small><strong class="gold-text" id="myWinRateTop">0%</strong></div></div>
+<div class="disclaimer">⚠️ <b>Risk Disclaimer:</b> Crypto / Forex trading is high risk. You can lose capital. KOT signals are educational ideas, NOT financial advice. Always use Stop Loss & Risk Management.</div>
+<div class="section-head"><h2>Latest Signals</h2><button class="btn secondary" onclick="openTab('signals')">View All</button></div><div id="overviewSignals" class="cards"></div>
+<div class="section-head"><h2>Latest Gallery & Videos</h2><button class="btn secondary" onclick="openTab('gallery')">View All</button></div><div id="overviewGallery" class="gallery-grid"></div>
+<div class="section-head"><h2>Quick Tools</h2></div><div class="cards"><div class="trade-card" onclick="openTab('calculator')" style="cursor:pointer"><h3>🧮 Risk Calculator</h3><p>Capital eken lot size</p><span class="badge">OPEN →</span></div><div class="trade-card" onclick="openTab('journal')" style="cursor:pointer"><h3>📓 Trade Journal</h3><p>Trades track karanna</p><span class="badge">OPEN →</span></div><div class="trade-card" onclick="openTab('quiz')" style="cursor:pointer"><h3>🏅 Quiz & Badges</h3><p>Badge ganna</p><span class="badge">OPEN →</span></div><div class="trade-card" onclick="openTab('calendar')" style="cursor:pointer"><h3>🗓 Economic Calendar</h3><p>News danaganna</p><span class="badge">OPEN →</span></div></div>
+</section>
+
+<section class="page" id="services"><div class="section-head"><h2>OUR SERVICES</h2></div><div class="welcome"><p class="tag">K OFFICIAL TRADING COMMUNITY</p><h1>OUR <span>SERVICES.</span></h1></div><div class="cards"><div class="trade-card"><h3>01. Free Signals</h3><p>Free futures signals.</p><a href="https://t.me/Kofficialtrading" target="_blank">Join Telegram →</a></div><div class="trade-card"><h3>02. VIP Service</h3><p>VIP signals + Live class.</p><a href="https://t.me/kusal45" target="_blank">Contact Admin →</a></div><div class="trade-card"><h3>03. Education</h3><p>Basic to Advanced.</p><button class="btn green" onclick="openTab('courses')">Explore →</button></div></div><button class="btn secondary" onclick="openTab('overview')">← Back</button></section>
+<section class="page" id="targets"><div class="section-head"><h2>OUR TARGETS</h2></div><div class="welcome"><p class="tag">K OFFICIAL TRADING COMMUNITY</p><h1>OUR <span>TARGETS.</span></h1><p>Build knowledgeable, disciplined community.</p></div><div class="cards"><div class="trade-card"><h3>01. Strong Community</h3><p>Learn, share, grow.</p></div><div class="trade-card"><h3>02. Education</h3><p>Beginner to Advanced.</p></div><div class="trade-card"><h3>03. Quality Signals</h3><p>Structured setups + Risk.</p></div></div><button class="btn secondary" onclick="openTab('overview')">← Back</button></section>
+<section class="page" id="market"><div class="section-head"><h2>Market Overview</h2><span class="badge">LIVE</span></div><div class="welcome"><p class="tag">K OFFICIAL TRADING COMMUNITY</p><h1>CRYPTO <span>MARKET.</span></h1><button class="btn green" onclick="loadMarketOverview()">↻ Refresh</button><p id="marketUpdated" style="margin-top:12px">Waiting...</p></div><div class="cards"><div class="trade-card" id="market-BTCUSDT"><h3>Bitcoin (BTC)</h3><p class="muted">Loading...</p></div><div class="trade-card" id="market-ETHUSDT"><h3>Ethereum (ETH)</h3><p class="muted">Loading...</p></div><div class="trade-card" id="market-BNBUSDT"><h3>BNB</h3><p class="muted">Loading...</p></div><div class="trade-card" id="market-SOLUSDT"><h3>Solana (SOL)</h3><p class="muted">Loading...</p></div><div class="trade-card" id="market-XRPUSDT"><h3>XRP</h3><p class="muted">Loading...</p></div><div class="trade-card" id="market-DOGEUSDT"><h3>Dogecoin (DOGE)</h3><p class="muted">Loading...</p></div></div></section>
+<section class="page" id="calendar"><div class="section-head"><h2>🗓 Economic Calendar</h2><span class="badge">NEWS</span></div><div class="welcome"><p class="tag">KOT COMMUNITY</p><h1>NEWS <span>CALENDAR.</span></h1><p>High impact news walata kalin trade karanna epa.</p></div><div class="table-wrap"><table><thead><tr><th>DAY</th><th>TIME (SL)</th><th>NEWS</th><th>IMPACT</th><th>PAIR</th></tr></thead><tbody><tr><td>Monday</td><td>6.00 PM</td><td>US ISM PMI</td><td><span class="badge running">MEDIUM</span></td><td>USD</td></tr><tr><td>Wednesday</td><td>6.30 PM</td><td>US CPI</td><td><span class="badge short">HIGH 🔴</span></td><td>BTC / GOLD</td></tr><tr><td>Friday</td><td>7.00 PM</td><td>US NFP</td><td><span class="badge short">HIGH 🔴</span></td><td>ALL USD</td></tr></tbody></table></div><button class="btn secondary" onclick="openTab('overview')">← Back</button></section>
+
+<section class="page" id="gallery"><div class="section-head"><h2>📸 Gallery & 🎥 Videos</h2><span class="badge">KOT MEDIA</span></div><div class="welcome"><p class="tag">K OFFICIAL TRADING COMMUNITY</p><h1>MEDIA <span>GALLERY.</span></h1><p>Admin upload karapu images & videos.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" onclick="filterMedia('all')">All</button><button class="btn secondary" onclick="filterMedia('image')">📸 Images Only</button><button class="btn secondary" onclick="filterMedia('video')">🎥 Videos Only</button><button class="btn secondary" onclick="filterMedia('youtube')">▶️ YouTube Only</button></div><div id="galleryGrid" class="gallery-grid"></div></section>
+
+<section class="page" id="journal"><div class="section-head"><h2>📓 My Trade Journal</h2></div><div class="welcome"><p class="tag">KOT COMMUNITY</p><h1>MY <span>JOURNAL.</span></h1><p>Trade eka log karanna.</p></div><div class="grid"><div class="stat"><small>MY TOTAL</small><strong id="jTotal">0</strong></div><div class="stat"><small>MY WINS</small><strong class="green-text" id="jWins">0</strong></div><div class="stat"><small>MY LOSSES</small><strong class="red-text" id="jLoss">0</strong></div><div class="stat"><small>MY WIN RATE</small><strong class="gold-text" id="jRate">0%</strong></div></div><div class="formbox"><h3>Add New Trade</h3><form id="journalForm"><div class="formgrid"><div><label>Pair</label><input name="pair" placeholder="BTC/USDT" required></div><div><label>Direction</label><select name="dir"><option>LONG</option><option>SHORT</option></select></div><div><label>Entry</label><input name="entry" required></div><div><label>Result</label><select name="result"><option>WIN</option><option>LOSS</option><option>BE - Breakeven</option></select></div></div><label>What did you learn?</label><textarea name="note" placeholder="Eg: News eke trade gaththa..."></textarea><button class="btn green">Save Trade →</button></form></div><div id="journalList"></div></section>
+
+<section class="page" id="calculator"><div class="section-head"><h2>🧮 Risk Calculator</h2></div><div class="welcome"><p class="tag">KOT COMMUNITY</p><h1>RISK <span>CALCULATOR.</span></h1><p>1 trade ekata 1% witharai risk karanna.</p></div><div class="formbox"><label>Capital</label><input type="number" id="calcCapital" value="1000" oninput="calcRisk()"><label>Risk %</label><input type="number" id="calcRiskPct" value="1" oninput="calcRisk()"><div class="formgrid"><div><label>Entry</label><input type="number" id="calcEntry" value="97000" oninput="calcRisk()"></div><div><label>Stop Loss</label><input type="number" id="calcSL" value="96000" oninput="calcRisk()"></div></div><label>Leverage</label><select id="calcLev" onchange="calcRisk()"><option>10x</option><option>20x</option><option selected>50x</option><option>100x</option></select><div class="box" style="margin-top:15px"><p class="muted">YOU WILL RISK</p><h2 class="red-text" id="calcRiskAmt">$10</h2><p class="muted">POSITION SIZE</p><h2 class="green-text" id="calcQty">0.01</h2><p class="muted">POSITION VALUE</p><h2 id="calcPosVal">$1000</h2><p id="calcWarn" class="muted"></p></div></div></section>
+
+<section class="page" id="quiz"><div class="section-head"><h2>🏅 Quiz & Badges</h2><span class="badge" id="myBadge">NO BADGE YET</span></div><div class="welcome"><p class="tag">KOT ACADEMY</p><h1>QUIZ. <span>PASS. EARN BADGE.</span></h1><p>5 Questions. 4k hari giyoth badge.</p></div><div class="progress"><div id="quizProgress"></div></div><p class="muted" id="quizStep">Question 1 / 5</p><div class="formbox"><h3 id="quizQ">What is Stop Loss?</h3><div id="quizOpts"></div><p id="quizResult" style="margin-top:12px;font-weight:bold"></p><button class="btn green" id="quizNext" style="display:none" onclick="nextQuiz()">Next →</button><button class="btn gold" id="quizRestart" style="display:none" onclick="startQuiz()">Restart</button></div><div class="formbox"><h3>🏆 My Badges</h3><p id="badgeList" class="muted">No badges yet.</p></div></section>
+
+<section class="page" id="performance"><div class="section-head"><h2>Performance Dashboard</h2></div><div class="welcome"><p class="tag">K OFFICIAL TRADING COMMUNITY</p><h1>OUR <span>PERFORMANCE.</span></h1><p>Win + Loss dekama pennanawa.</p></div><div class="grid"><div class="stat"><small>TOTAL SIGNALS</small><strong id="perfSignals">0</strong></div><div class="stat"><small>ACTIVE</small><strong class="green-text" id="perfActive">0</strong></div><div class="stat"><small>PROFIT</small><strong class="green-text" id="perfWins">0</strong></div><div class="stat"><small>LOSS</small><strong class="red-text" id="perfLosses">0</strong></div></div><div class="cards"><div class="trade-card"><p class="muted">WIN RATE</p><h2 class="green-text" id="perfWinRate">0%</h2></div><div class="trade-card"><p class="muted">TOTAL PROFIT</p><h2 class="green-text" id="perfProfit">0%</h2></div><div class="trade-card"><p class="muted">TOTAL LOSS</p><h2 class="red-text" id="perfLoss">0%</h2></div><div class="trade-card"><p class="muted">NET</p><h2 id="perfNet">0%</h2></div></div><button class="btn secondary" onclick="openTab('overview')">← Back</button></section>
+
+<section class="page" id="learning"><div class="section-head"><h2>KOT Learning Center</h2><span class="badge">SINHALA + ENGLISH</span></div><div class="welcome"><p class="tag">K OFFICIAL TRADING COMMUNITY</p><h1>LEARN. <span>TRADE. GROW.</span></h1></div><div class="cards"><div class="course-card"><div class="number">01</div><span class="badge">BEGINNER</span><h3>Basic Crypto - Sinhalen</h3><p>Crypto mokakda? Exchange? Spot vs Futures?</p><button class="btn green" onclick="openLesson('basic')">Explore →</button></div><div class="course-card"><div class="number">02</div><span class="badge">INTERMEDIATE</span><h3>Technical Analysis</h3><p>S/R, Patterns, Fibonacci.</p><button class="btn green" onclick="openLesson('technical')">Explore →</button></div><div class="course-card"><div class="number">03</div><span class="badge">ADVANCED</span><h3>SMC</h3><p>BOS, CHoCH, OB, FVG.</p><button class="btn green" onclick="openLesson('smc')">Explore →</button></div><div class="course-card"><div class="number">04</div><span class="badge">ADVANCED</span><h3>ICT</h3><p>Sessions, Entry Models.</p><button class="btn green" onclick="openLesson('ict')">Explore →</button></div><div class="course-card"><div class="number">05</div><span class="badge">ESSENTIAL</span><h3>Risk Management - Sinhalen</h3><p>1% Rule, Capital protect.</p><button class="btn green" onclick="openLesson('risk')">Explore →</button></div></div></section>
+<section class="page" id="lessonDetails"><div class="section-head"><h2 id="lessonTitle">Course Lessons</h2></div><div class="welcome"><p class="tag">KOT ACADEMY</p><h1 id="lessonHeading">COURSE <span>LESSONS.</span></h1><p id="lessonDescription"></p></div><div id="lessonList" class="cards"></div><button class="btn green" onclick="openTab('quiz')">Take Quiz →</button> <button class="btn secondary" onclick="openTab('learning')">← Back</button></section>
+
+<section class="page" id="vip"><div class="section-head"><h2>VIP Membership</h2></div><div class="welcome"><p class="tag">K OFFICIAL TRADING COMMUNITY</p><h1>LEVEL UP YOUR <span>TRADING.</span></h1><p>Clear pricing. No hidden charges.</p></div><div class="cards"><div class="trade-card"><span class="badge">FREE</span><h3>Free Member</h3><p>✅ Daily 1 Free Signal</p><p>✅ Basic Lessons</p><p>✅ Journal + Calculator</p><h2 class="green-text">Rs. 0 / Month</h2></div><div class="trade-card vip-card"><span class="badge vip">MOST POPULAR 👑</span><h3>KOT VIP</h3><p>✅ Daily 3-4 VIP Signals + Reason</p><p>✅ Weekly Live Class Sat 7 PM</p><p>✅ Full SMC + ICT Course</p><p>✅ Private Telegram</p><h2 class="gold-text">Rs. NO FEEE/ Month</h2><p class="muted">Rs. 12,990 / 3 Months</p><a href="https://t.me/kusal45" target="_blank" class="btn gold" style="display:inline-block;text-decoration:none">Join VIP →</a></div><div class="trade-card"><span class="badge">1-TO-1</span><h3>Mentorship</h3><p>✅ Personal Coaching</p><p>✅ Trade Review</p><a href="https://t.me/kusal45" target="_blank" class="btn green" style="display:inline-block;text-decoration:none">Contact →</a></div></div><button class="btn secondary" onclick="openTab('overview')">← Back</button></section>
+
+<section class="page" id="leaderboard"><div class="section-head"><h2>Leaderboard</h2></div><div class="welcome"><p class="tag">KOT COMMUNITY</p><h1>TOP <span>PERFORMERS.</span></h1></div><div class="trade-card"><h3>🏆 Top 3</h3><div id="topThree"><p class="muted">No records yet.</p></div></div><div class="trade-card"><div id="leaderboardList"><p class="muted">No members yet.</p></div></div></section>
+<section class="page" id="notifications"><div class="section-head"><h2>Notifications</h2></div><div class="welcome"><p class="tag">KOT COMMUNITY</p><h1>STAY <span>UPDATED.</span></h1></div><div class="trade-card"><div id="notificationList"><p class="muted">No notifications yet.</p></div></div></section>
+
+<section class="page" id="ask"><div class="section-head"><h2>💬 Ask Admin</h2><span class="badge">REPLY IN 24H</span></div><div class="welcome"><p class="tag">KOT COMMUNITY</p><h1>ASK <span>ANYTHING.</span></h1><p>Trade, Lesson, Doubt - ahanna. Admin answer karai.</p></div><div class="formbox"><form id="askForm"><label>Your Name</label><input id="askName" required placeholder="Your name"><label>Your Question</label><textarea id="askQ" required placeholder="Eg: Order Block eka kohomada hoyanne?"></textarea><button class="btn green">Send Question →</button></form><p id="askMsg" class="muted" style="margin-top:10px"></p></div><div class="section-head"><h2>Recent Questions + Admin Answers</h2></div><div id="askList"></div></section>
+
+<section class="page" id="poll"><div class="section-head"><h2>🗳 Vote - Next Lesson?</h2></div><div class="welcome"><p class="tag">KOT COMMUNITY</p><h1>YOU <span>DECIDE.</span></h1></div><div class="formbox"><h3>Next Live Class Topic?</h3><button class="quiz-opt" onclick="votePoll('SMC Order Blocks')">SMC Order Blocks</button><button class="quiz-opt" onclick="votePoll('ICT FVG Entry')">ICT FVG Entry</button><button class="quiz-opt" onclick="votePoll('Risk Management Sinhala')">Risk Management - Sinhala</button><button class="quiz-opt" onclick="votePoll('Live Trading Together')">Live Trading Together</button><div id="pollResult" style="margin-top:15px"></div></div></section>
+
+<section class="page" id="signals"><div class="section-head"><h2>Live Trading Signals</h2><span class="badge" id="signalSource">LIVE</span></div><p class="muted">WAIT FOR ADMIN TO PUBLISH SIGNAL</p><div id="liveSignals" class="cards" style="margin-top:20px"></div></section>
+<section class="page" id="basicTrading"><div class="welcome"><p class="tag">KOT COMMUNITY</p><h1>BASIC <span>TRADING COURSE</span></h1></div><div class="cards"><div class="course-card"><div class="number">01</div><h3>Introduction - Sinhalen</h3><p>Crypto mokakda? Market kohomada?</p></div><div class="course-card"><div class="number">02</div><h3>Candlestick</h3><p>Pin Bar, Engulfing, Doji</p></div><div class="course-card"><div class="number">03</div><h3>S/R</h3><p>Zones, Breakouts, Retest</p></div><div class="course-card"><div class="number">04</div><h3>Risk</h3><p>1% Rule, SL, TP</p></div></div><button class="btn green" onclick="openTab('quiz')">Take Quiz →</button></section>
+<section class="page" id="history"><div class="section-head"><h2>Signal History</h2></div><div class="table-wrap"><table><thead><tr><th>PAIR</th><th>TYPE</th><th>ENTRY</th><th>SL</th><th>TP</th><th>STATUS</th><th>REASON</th><th>ACTION</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+<section class="page" id="results"><div class="section-head"><h2>Trading Results</h2></div><div class="grid"><div class="stat"><small>PROFIT</small><strong class="green-text" id="resultProfit">0</strong></div><div class="stat"><small>LOSS</small><strong class="red-text" id="resultLoss">0</strong></div></div><div id="resultCards" class="cards"></div></section>
+<section class="page" id="analysis"><div class="section-head"><h2>Market Analysis</h2></div><div class="cards"><div class="trade-card"><span class="badge">01</span><h3>Market Structure</h3><p>Trends, swings.</p></div><div class="trade-card"><span class="badge">02</span><h3>S/R</h3><p>Key zones.</p></div><div class="trade-card"><span class="badge">03</span><h3>SMC</h3><p>BOS, CHoCH, OB.</p></div><div class="trade-card"><span class="badge">04</span><h3>Risk</h3><p>RR + Capital.</p></div></div></section>
+<section class="page" id="courses"><div class="section-head"><h2>KOT Academy</h2></div><div class="cards"><div class="course-card"><div class="number">01</div><span class="badge">BEGINNER</span><h3>Basic Course</h3><p>Basics, candlesticks.</p></div><div class="course-card"><div class="number">02</div><span class="badge">INTERMEDIATE</span><h3>Technical</h3><p>Patterns, Fibonacci.</p></div><div class="course-card"><div class="number">03</div><span class="badge">ADVANCED</span><h3>SMC & ICT</h3><p>Liquidity, FVG.</p></div></div></section>
+<section class="page" id="profile"><div class="section-head"><h2>My Account</h2></div><div class="formbox"><h3>👤 Logged in as</h3><p class="muted" id="profileInfo">Please login.</p><div id="profileDetails" style="display:none"><p><b>Name:</b> <span id="profileName">-</span></p><p><b>Email:</b> <span id="profileEmail">-</span></p><p><b>Role:</b> <span id="profileRole">Member</span></p><p><b>Badge:</b> <span id="profileBadge">No Badge</span></p><button class="btn" onclick="kotLogout()">Logout</button></div></div></section>
+
+<section class="page" id="adminLogin">
+<div class="section-head"><h2>⚙ Administrator Access</h2><span class="badge vip" id="adminStatusBadge">NOT LOGGED IN</span></div>
+<div id="adminLoginFormBox" class="formbox">
+<p class="muted">ONLY FOR A ADMIN</b></p>
+<form id="adminForm"><label>Admin Password</label><input type="password" id="adminPass" required placeholder="Admin password"><button class="btn">Access Dashboard →</button></form>
+<p id="adminMessage" class="muted"></p>
+</div>
+<div id="adminDashboard" style="display:none">
+<div class="formbox admin-box"><h3>👑 Welcome Admin!</h3><p class="muted">Mekenma okkoma manage karanna puluwan.</p><p><b>Pending Questions:</b> <span id="adminPendingCount" style="color:#ff3548">0</span> | <b>Total Media:</b> <span id="adminMediaCount">0</span> | <b>Total Signals:</b> <span id="adminSignalCount">0</span></p><button class="btn" onclick="logout()">Logout Admin</button></div>
+<div class="formbox"><h3>📸🎥 Upload Image / Video</h3>
+<label>Title</label><input id="mediaTitle" placeholder="Eg: BTC TP Hit - Proof">
+<label>Type</label><select id="mediaType"><option value="image">📸 Image</option><option value="video">🎥 Video File (MP4)</option><option value="youtube">▶️ YouTube Link</option></select>
+<label>Upload File (Image / Video - 5MB ta aduwen)</label><input type="file" id="mediaFile" accept="image/*,video/*">
+<label>OR Paste Link - YouTube / Video URL / Image URL</label><input id="mediaUrl" placeholder="Eg: https://www.youtube.com/watch?v=...">
+<label>Description</label><textarea id="mediaDesc" placeholder="Me photo / video eka mokakda?"></textarea>
+<button class="btn green" onclick="uploadMedia()">Upload to Gallery →</button><p id="mediaMsg" class="muted" style="margin-top:10px"></p>
+<p class="muted" style="font-size:11px">💡 Loku video nam YouTube ekata upload karala link eka danna.</p>
+</div>
+<div class="formbox"><h3>💬 Members ge Prashna - Answer Karanna</h3><div id="adminAskList"><p class="muted">No questions yet.</p></div></div>
+<div class="formbox"><h3>📈 Publish New Signal</h3><form id="addSignal"><div class="formgrid"><div><label>Coin Pair</label><input name="pair" placeholder="BTC/USDT" required></div><div><label>Direction</label><select name="direction"><option>LONG</option><option>SHORT</option></select></div><div><label>Entry</label><input name="entry" required></div><div><label>Timeframe</label><input name="timeframe" placeholder="15M"></div><div><label>Stop Loss</label><input name="sl"></div><div><label>Take Profit</label><input name="tp"></div></div><label>Why this trade?</label><textarea name="reason" placeholder="Eg: Order Block retest + CHoCH, RR 1:2"></textarea><label>Status</label><select name="status"><option>ACTIVE</option><option>TP1 HIT</option><option>TP2 HIT</option><option>SL HIT</option></select><button class="btn green">Publish Signal →</button></form></div>
+<div class="formbox"><h3>📢 Publish Notification</h3><form id="addNotif"><label>Title</label><input name="title" required placeholder="Eg: Saturday Live Class"><label>Message</label><textarea name="message" required></textarea><button class="btn green">Publish Notification</button></form></div>
+<div class="formbox"><h3>🏆 Publish Result</h3><form id="addResult"><label>Pair</label><input name="pair" required><label>Status</label><select name="status"><option>PROFIT</option><option>LOSS</option><option>RUNNING</option></select><label>Percentage</label><input name="percentage" placeholder="100%"><button class="btn">Publish Result</button></form></div>
+<div class="formbox" style="border:1px solid #ff3548"><h3 style="color:#ff7783">🗑️ Delete Controls</h3>
+<button class="btn" onclick="deleteOneType('signals')">Delete All Signals</button>
+<button class="btn" onclick="deleteOneType('results')">Delete All Results</button>
+<button class="btn" onclick="deleteOneType('media')">Delete All Media</button>
+<button class="btn" onclick="deleteOneType('questions')">Delete All Questions</button>
+<button class="btn" onclick="deleteOneType('notifications')">Delete All Notifications</button>
+<button class="btn" onclick="deleteOneType('all')" style="background:#ff3548">⚠️ Delete EVERYTHING</button>
+</div>
+</div>
+</section>
+
+</div><footer>© 2026 K OFFICIAL TRADING COMMUNITY<br><small>Trading is risky. Education only, not financial advice.</small></footer></main></div>
+
+<script>
+const $=function(id){return document.getElementById(id)};
+const read=function(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}};
+const save=function(k,v){localStorage.setItem(k,JSON.stringify(v))};
+let admin=false;
+let allSignals=[], allResults=[], allMedia=[], allQuestions=[], allNotifs=[];
+let mediaFilter='all';
+
+// ===== 🔊 WELCOME VOICE - NEW =====
+function speakWelcome(){
+  if(!('speechSynthesis' in window)){ return; }
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  const msg = new SpeechSynthesisUtterance();
+  msg.text = "Welcome to K Official Trading. ";
+  msg.lang = "en-US";
+  msg.rate = 0.95;
+  msg.pitch = 1;
+  msg.volume = 1;
+  try{
+    const voices = window.speechSynthesis.getVoices();
+    const engVoice = voices.find(function(v){ return v.lang && v.lang.indexOf("en")===0 && v.name.indexOf("Google")!==-1; }) || voices.find(function(v){ return v.lang && v.lang.indexOf("en")===0; });
+    if(engVoice) msg.voice = engVoice;
+  }catch(e){}
+  window.speechSynthesis.speak(msg);
+}
+// Voice list eka load wenna kalin call unoth voice eka enna kalin load karagannawa
+if('speechSynthesis' in window){ window.speechSynthesis.onvoiceschanged = function(){}; }
+
+const ADMIN_EMAILS=["admin@kot.com"];
+const firebaseConfig={apiKey:"AIzaSyAWfp-96zy4Q1J6tHIMBPtqBO0IiGuoTOc",authDomain:"k-official-trading.firebaseapp.com",databaseURL:"https://k-official-trading-default-rtdb.firebaseio.com",projectId:"k-official-trading",storageBucket:"k-official-trading.firebasestorage.app",messagingSenderId:"380724093046",appId:"1:380724093046:web:39998250b2de24202d3f57",measurementId:"G-PL645L8GQK"};
+let auth=null, db=null, currentUser=null, introDismissed=false;
+
+try{
+  if(typeof firebase!=="undefined"){
+    firebase.initializeApp(firebaseConfig);
+    auth=firebase.auth(); db=firebase.database();
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    $("firebaseStatus").textContent="✅ Firebase Connected";
+    db.ref("kot_signals").on("value",function(s){const v=s.val(); allSignals=v?Object.entries(v).map(function(e){return {id:e[0],...e[1]}}).reverse():[]; render();});
+    db.ref("kot_results").on("value",function(s){const v=s.val(); allResults=v?Object.entries(v).map(function(e){return {id:e[0],...e[1]}}).reverse():[]; render();});
+    db.ref("kot_media").on("value",function(s){const v=s.val(); allMedia=v?Object.entries(v).map(function(e){return {id:e[0],...e[1]}}).reverse():[]; renderGallery(); render();});
+    db.ref("kot_questions").on("value",function(s){const v=s.val(); allQuestions=v?Object.entries(v).map(function(e){return {id:e[0],...e[1]}}).reverse():[]; renderAsk();});
+    db.ref("kot_notifications").on("value",function(s){const v=s.val(); allNotifs=v?Object.entries(v).map(function(e){return {id:e[0],...e[1]}}).reverse():[]; renderNotif();});
+  } else { $("firebaseStatus").textContent="⚠️ Offline Mode"; }
+}catch(e){
+  $("firebaseStatus").textContent="⚠️ Offline Mode - "+e.message;
+  allSignals=read("kot_new_signals"); allResults=read("kot_new_results"); allMedia=read("kot_media"); allQuestions=read("kot_ask"); allNotifs=read("kot_notifications");
+}
+
+function toggleMenu(){$("sidebar").classList.toggle("open")}
+function openTab(id){
+  document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});
+  if($(id)) $(id).classList.add("active");
+  document.querySelectorAll(".menu button[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab===id)});
+  const s=document.querySelector('.menu button[data-tab="'+id+'"]');
+  $("pageTitle").textContent=s?s.textContent.trim():id;
+  $("sidebar").classList.remove("open"); window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="market")loadMarketOverview();
+  if(id==="journal")renderJournal();
+  if(id==="ask")renderAsk();
+  if(id==="poll")renderPoll();
+  if(id==="gallery")renderGallery();
+  render();
+}
+document.querySelectorAll(".menu button[data-tab]").forEach(function(b){b.addEventListener("click",function(){openTab(b.dataset.tab)})});
+
+const marketCoins=[{symbol:"BTCUSDT",name:"Bitcoin (BTC)"},{symbol:"ETHUSDT",name:"Ethereum (ETH)"},{symbol:"BNBUSDT",name:"BNB"},{symbol:"SOLUSDT",name:"Solana (SOL)"},{symbol:"XRPUSDT",name:"XRP"},{symbol:"DOGEUSDT",name:"Dogecoin (DOGE)"}];
+async function loadMarketOverview(){
+  $("marketUpdated").textContent="Updating...";
+  try{
+    const req=marketCoins.map(function(c){return fetch("https://api.binance.com/api/v3/ticker/24hr?symbol="+c.symbol).then(function(r){return r.json()})});
+    const data=await Promise.all(req);
+    data.forEach(function(item,i){
+      const coin=marketCoins[i]; const card=$("market-"+coin.symbol);
+      const price=Number(item.lastPrice); const chg=Number(item.priceChangePercent);
+      card.innerHTML="<h3>"+coin.name+"</h3><h2 style='margin:15px 0'>$"+price.toLocaleString("en-US",{maximumFractionDigits:8})+"</h2><p class='"+(chg>=0?"green-text":"red-text")+"'>"+(chg>=0?"+":"")+chg.toFixed(2)+"% (24H)</p>";
+    });
+    $("marketUpdated").textContent="Last updated: "+new Date().toLocaleTimeString();
+  }catch(e){$("marketUpdated").textContent="Unable to load prices."}
+}
+
+const learningCourses={basic:{title:"Basic Crypto - Sinhala",description:"Sinhala + English",lessons:["Crypto mokakda? - Sinhala","Exchange hadanne kohomada?","Spot vs Futures - Sinhala","Candlestick Fundamentals","Support and Resistance","Basic Entry + 1% Rule"]},technical:{title:"Technical Analysis",description:"Chart analysis",lessons:["Market Trends","S/R Zones","Candlestick Patterns","Chart Patterns","Fibonacci","Indicators","Entry Setups"]},smc:{title:"Advanced SMC",description:"SMC",lessons:["Intro to SMC","Market Structure","BOS and CHoCH","Liquidity","Order Blocks","FVG","SMC Entry","Risk Management"]},ict:{title:"ICT Concepts",description:"ICT",lessons:["Intro to ICT","Liquidity","Market Structure","FVG","Order Blocks","Sessions","ICT Entry"]},risk:{title:"Risk Management - Sinhala",description:"Capital protect",lessons:["1% Rule - Sinhala","Position Sizing","SL Placement - Sinhala","RR Ratio","Capital Management","Psychology","Discipline"]}};
+function openLesson(id){const c=learningCourses[id];if(!c)return;$("lessonTitle").textContent=c.title;$("lessonHeading").innerHTML=c.title+" <span>LESSONS.</span>";$("lessonDescription").textContent=c.description;const l=$("lessonList");l.innerHTML="";c.lessons.forEach(function(lesson,i){const card=document.createElement("div");card.className="trade-card";card.innerHTML="<span class='badge'>LESSON "+String(i+1).padStart(2,"0")+"</span><h3>"+lesson+"</h3><p>Contact Admin for video / PDF.</p>";l.appendChild(card)});openTab("lessonDetails")}
+
+const quizQs=[{q:"Stop Loss kiyanne mokakda?",o:["Profit ganna thana","Loss nawaththana thana","Trade open karana thana","Coin ganna thana"],a:1},{q:"Capital $1000 nam 1% risk eka?",o:["$100","$10","$1","$500"],a:1},{q:"RR 1:2 kiyanne?",o:["$1 risk karala $2 ganna try","$2 risk karala $1 ganna","Profit nathi trade","Leverage 2x"],a:0},{q:"Order Block kiyanne?",o:["News ekak","Smart Money buy karapu zone","Coin ekak","Indicator ekak"],a:1},{q:"News time eke hoda de?",o:["Loku lot","Trade karanna epa / wait","SL ain karanna","Borrow karala trade"],a:1}];
+let qIdx=0,qScore=0;
+function startQuiz(){qIdx=0;qScore=0;$("quizResult").textContent="";$("quizNext").style.display="none";$("quizRestart").style.display="none";showQuiz()}
+function showQuiz(){
+  if(qIdx>=quizQs.length){finishQuiz();return}
+  const q=quizQs[qIdx]; $("quizStep").textContent="Question "+(qIdx+1)+" / "+quizQs.length+" | Score: "+qScore; $("quizProgress").style.width=(qIdx/quizQs.length*100)+"%"; $("quizQ").textContent=q.q;
+  const box=$("quizOpts"); box.innerHTML="";
+  q.o.forEach(function(opt,i){const b=document.createElement("button");b.className="quiz-opt";b.textContent=opt;b.onclick=function(){checkQuiz(i,b)};box.appendChild(b)});
+  $("quizNext").style.display="none";
+}
+function checkQuiz(i,btn){const q=quizQs[qIdx];document.querySelectorAll(".quiz-opt").forEach(function(b){b.disabled=true});if(i===q.a){qScore++;$("quizResult").textContent="✅ Correct!";$("quizResult").style.color="#37e58b";btn.style.background="#123425"}else{$("quizResult").textContent="❌ Wrong. Correct: "+q.o[q.a];$("quizResult").style.color="#ff7783"}$("quizNext").style.display="inline-block"}
+function nextQuiz(){qIdx++;showQuiz()}
+function finishQuiz(){$("quizProgress").style.width="100%";$("quizQ").textContent="Finished! Score: "+qScore+" / 5";$("quizOpts").innerHTML="";if(qScore>=4){$("quizResult").textContent="🎉 You earned KOT TRADER BADGE 🏅";const badges=JSON.parse(localStorage.getItem("kot_badges")||"[]");if(badges.indexOf("KOT Trader 🏅")===-1)badges.push("KOT Trader 🏅");localStorage.setItem("kot_badges",JSON.stringify(badges));updateBadges()}else{$("quizResult").textContent="Almost! 4k ona badge ekata. Ayeth try karanna 💪"}$("quizRestart").style.display="inline-block"}
+function updateBadges(){const badges=JSON.parse(localStorage.getItem("kot_badges")||"[]");$("badgeList").textContent=badges.length?badges.join(" | "):"No badges yet.";$("myBadge").textContent=badges.length?badges.join(" "):"NO BADGE YET";if($("profileBadge"))$("profileBadge").textContent=badges.length?badges.join(" "):"No Badge"}
+
+function calcRisk(){
+  const cap=Number($("calcCapital").value)||0;
+  const pct=Number($("calcRiskPct").value)||0;
+  const entry=Number($("calcEntry").value)||0;
+  const sl=Number($("calcSL").value)||0;
+  const levText=$("calcLev").value||"50x";
+  const lev=parseInt(levText)||50;
+  const riskAmt=cap*pct/100;
+  const diff=Math.abs(entry-sl);
+  const qty=diff?riskAmt/diff:0;
+  const posVal=qty*entry;
+  $("calcRiskAmt").textContent="$"+riskAmt.toFixed(2);
+  $("calcQty").textContent=qty.toFixed(5)+" Coins";
+  $("calcPosVal").textContent="$"+posVal.toFixed(2)+" | Margin: $"+(posVal/lev).toFixed(2);
+  $("calcWarn").textContent=pct>2?"⚠️ Risk wedi! 1% ta adu karanna.":"✅ Good! 1% rule.";
+}
+
+function renderJournal(){
+  const j=read("kot_journal"); const wins=j.filter(function(x){return x.result==="WIN"}).length; const losses=j.filter(function(x){return x.result==="LOSS"}).length; const total=j.length; const rate=total?(wins/total*100).toFixed(1):0;
+  $("jTotal").textContent=total; $("jWins").textContent=wins; $("jLoss").textContent=losses; $("jRate").textContent=rate+"%"; $("myWinRateTop").textContent=rate+"%";
+  const list=$("journalList"); list.innerHTML=""; if(!j.length){list.innerHTML='<div class="empty">No trades yet.</div>';return}
+  j.slice().reverse().forEach(function(t){const d=document.createElement("div");d.className="trade-card";d.innerHTML="<h3>"+t.pair+" / "+t.dir+" - <span class='"+(t.result==="WIN"?"green-text":"red-text")+"'>"+t.result+"</span></h3><p>Entry: "+t.entry+"</p><p>Note: "+(t.note||"-")+"</p>";list.appendChild(d)});
+}
+$("journalForm").addEventListener("submit",function(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const j=read("kot_journal");j.push({...f,date:new Date().toLocaleDateString()});save("kot_journal",j);e.target.reset();renderJournal();alert("Trade saved!")});
+
+function votePoll(opt){const votes=JSON.parse(localStorage.getItem("kot_poll")||"{}");votes[opt]=(votes[opt]||0)+1;localStorage.setItem("kot_poll",JSON.stringify(votes));renderPoll()}
+function renderPoll(){const votes=JSON.parse(localStorage.getItem("kot_poll")||"{}");const total=Object.values(votes).reduce(function(a,b){return a+b},0);const box=$("pollResult");if(!total){box.innerHTML="<p class='muted'>No votes yet.</p>";return}let html="<h3>Results - Total: "+total+"</h3>";Object.entries(votes).sort(function(a,b){return b[1]-a[1]}).forEach(function(e){const k=e[0],v=e[1];const pct=Math.round(v/total*100);html+="<p>"+k+" - "+v+" votes ("+pct+"%)</p><div class='progress'><div style='width:"+pct+"%'></div></div>"});box.innerHTML=html}
+
+function getYoutubeId(url){if(!url) return null; const m=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/); return m?m[1]:null}
+function filterMedia(type){mediaFilter=type;renderGallery()}
+function renderGallery(){
+  const grid=$("galleryGrid"); const over=$("overviewGallery");
+  let list=allMedia; if(mediaFilter!=="all") list=list.filter(function(m){return m.type===mediaFilter});
+  [grid,over].forEach(function(box,idx){
+    if(!box) return; box.innerHTML="";
+    let show = idx===1 ? list.slice(0,3) : list;
+    if(!show.length){ box.innerHTML='<div class="empty">No media yet. Admin will upload soon.</div>'; return; }
+    show.forEach(function(m){
+      const card=document.createElement("div"); card.className="gallery-item";
+      let mediaHtml="";
+      const yid=getYoutubeId(m.url||"");
+      if(m.type==="youtube" && yid){ mediaHtml='<iframe width="100%" height="180" src="https://www.youtube.com/embed/'+yid+'" frameborder="0" allowfullscreen></iframe>'; }
+      else if(m.type==="video"){ mediaHtml='<video controls src="'+(m.data||m.url)+'"></video>'; }
+      else { mediaHtml='<img src="'+(m.data||m.url)+'" alt="">'; }
+      card.innerHTML=mediaHtml+'<div class="gallery-info"><h4>'+(m.type==="youtube"?"▶️ ":m.type==="video"?"🎥 ":"📸 ")+(m.title||"Untitled")+'</h4><p class="muted" style="font-size:11px">'+(m.desc||"")+'</p><small class="muted">'+(m.date||"")+'</small>'+(admin?'<div style="margin-top:8px"><button class="del-btn" onclick="deleteMedia(\''+m.id+'\')">🗑️ Delete</button></div>':"")+'</div>';
+      box.appendChild(card);
+    });
+  });
+  if($("adminMediaCount")) $("adminMediaCount").textContent=allMedia.length;
+}
+async function uploadMedia(){
+  if(!admin){alert("Admin login wenna one.");return}
+  const title=$("mediaTitle").value.trim(); const type=$("mediaType").value;
+  const file=$("mediaFile").files[0]; const url=$("mediaUrl").value.trim(); const desc=$("mediaDesc").value.trim();
+  if(!title){alert("Title eka danna.");return}
+  if(!file && !url){alert("File ekak NATHNAM link ekak danna.");return}
+  $("mediaMsg").textContent="Uploading...";
+  let data="", finalUrl=url;
+  if(file){
+    if(file.size>8*1024*1024){alert("File eka 8MB ta wadi. YouTube link eka danna.");$("mediaMsg").textContent="";return}
+    data=await new Promise(function(res,rej){const r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(file)});
+  }
+  const item={title:title, type:type, data:data||"", url:finalUrl, desc:desc, date:new Date().toLocaleDateString()};
+  try{
+    if(db){ await db.ref("kot_media").push(item); }
+    else{ throw new Error("offline"); }
+    $("mediaMsg").textContent="✅ Uploaded! Gallery eke hamotama penawa.";
+  }catch(e){
+    item.id=Date.now()+"";
+    const arr=read("kot_media"); arr.push(item); save("kot_media",arr); allMedia=arr.slice().reverse(); renderGallery();
+    $("mediaMsg").textContent="✅ Uploaded (Local Mode)! Firebase Rules haduwama hamotama penawa.";
+  }
+  $("mediaTitle").value=""; $("mediaUrl").value=""; $("mediaDesc").value=""; $("mediaFile").value="";
+}
+function deleteMedia(id){
+  if(!admin) return;
+  if(!confirm("Me media eka delete karanna da?")) return;
+  if(db){ db.ref("kot_media/"+id).remove().catch(function(){ const a=allMedia.filter(function(m){return String(m.id)!==String(id)}); allMedia=a; save("kot_media",a); renderGallery(); }); }
+  else{ allMedia=allMedia.filter(function(m){return String(m.id)!==String(id)}); save("kot_media",allMedia); renderGallery(); }
+}
+
+function renderAsk(){
+  const list=$("askList"); const al=$("adminAskList");
+  if(list){
+    list.innerHTML="";
+    if(!allQuestions.length) list.innerHTML='<div class="empty">No questions yet.</div>';
+    else allQuestions.forEach(function(q){
+      const d=document.createElement("div"); d.className="trade-card";
+      d.innerHTML="<h3>💬 "+q.name+"</h3><p>"+q.q+"</p><small class='muted'>"+(q.date||"")+"</small>"+
+      (q.answer?'<div class="answer-box"><b>👑 Admin Answer:</b><p>'+q.answer+'</p></div>':'<p class="muted">⏳ Admin answer karai...</p>')+
+      (admin?'<div style="margin-top:8px"><button class="del-btn" onclick="deleteQuestion(\''+q.id+'\')">🗑️ Delete Question</button></div>':"");
+      list.appendChild(d);
+    });
+  }
+  if(al){
+    al.innerHTML="";
+    if(!allQuestions.length) al.innerHTML="<p class='muted'>No questions yet.</p>";
+    else allQuestions.forEach(function(q){
+      const d=document.createElement("div"); d.style.padding="12px"; d.style.borderBottom="1px solid #333";
+      d.innerHTML="<b>"+q.name+":</b> "+q.q+"<br><small class='muted'>"+(q.date||"")+"</small>"+
+      (q.answer?'<div class="answer-box"><b>Your Answer:</b> '+q.answer+'</div>':'<div style="margin-top:8px"><input id="ans-'+q.id+'" placeholder="Answer eka type karanna..."><button class="btn green small" style="margin-top:6px" onclick="answerQuestion(\''+q.id+'\')">Send Answer →</button></div>')+
+      '<div style="margin-top:8px"><button class="del-btn" onclick="deleteQuestion(\''+q.id+'\')">🗑️ Delete</button></div>';
+      al.appendChild(d);
+    });
+  }
+  if($("adminPendingCount")) $("adminPendingCount").textContent=allQuestions.filter(function(q){return !q.answer}).length;
+}
+$("askForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const item={name:$("askName").value, q:$("askQ").value, answer:"", date:new Date().toLocaleDateString()};
+  if(db){ db.ref("kot_questions").push(item).catch(function(){ item.id=Date.now()+""; const arr=read("kot_ask"); arr.push(item); save("kot_ask",arr); allQuestions=arr.slice().reverse(); renderAsk(); }); }
+  else{ item.id=Date.now()+""; const arr=read("kot_ask"); arr.push(item); save("kot_ask",arr); allQuestions=arr.slice().reverse(); renderAsk(); }
+  $("askMsg").textContent="✅ Question sent! Admin answer karama meke penawa.";
+  e.target.reset();
+});
+function answerQuestion(id){
+  if(!admin) return;
+  const el=document.getElementById("ans-"+id); const ans=el?el.value.trim():"";
+  if(!ans){alert("Answer eka type karanna.");return}
+  if(db){ db.ref("kot_questions/"+id).update({answer:ans}); }
+  else{ allQuestions=allQuestions.map(function(q){ if(String(q.id)===String(id)) q.answer=ans; return q; }); save("kot_ask",allQuestions); renderAsk(); }
+  alert("Answer sent! ✅");
+}
+function deleteQuestion(id){
+  if(!admin) return;
+  if(!confirm("Me question eka delete karanna da?")) return;
+  if(db){ db.ref("kot_questions/"+id).remove(); }
+  else{ allQuestions=allQuestions.filter(function(q){return String(q.id)!==String(id)}); save("kot_ask",allQuestions); renderAsk(); }
+}
+
+function renderNotif(){const l=$("notificationList");if(!l)return;l.innerHTML="";if(!allNotifs.length){l.textContent="No notifications yet.";return}allNotifs.forEach(function(item){const d=document.createElement("div");d.className="trade-card";d.innerHTML="<h3>🔔 "+item.title+"</h3><p>"+item.message+"</p><small class='muted'>"+(item.date||"")+"</small>"+(admin?'<div style="margin-top:8px"><button class="del-btn" onclick="deleteNotif(\''+item.id+'\')">🗑️ Delete</button></div>':"");l.appendChild(d)})}
+function deleteNotif(id){if(!admin)return;if(!confirm("Delete notification?"))return;if(db)db.ref("kot_notifications/"+id).remove();else{allNotifs=allNotifs.filter(function(x){return String(x.id)!==String(id)});save("kot_notifications",allNotifs);renderNotif()}}
+function renderLeaderboard(){const j=read("kot_journal");const user=currentUser?(currentUser.displayName||currentUser.email):"You";const wins=j.filter(function(x){return x.result==="WIN"}).length;const top=$("topThree");if(!top)return;if(!j.length){top.innerHTML="<p class='muted'>No records yet.</p>";return}top.innerHTML="<div class='trade-card'><h3>🥇 "+user+"</h3><p class='green-text'>"+wins+" Wins</p></div>";$("leaderboardList").innerHTML="<div style='padding:14px'><strong>#1 "+user+"</strong><span class='green-text' style='float:right'>"+wins+" Wins</span></div>"}
+
+function makeSignalCard(s){const el=document.createElement("article");el.className="trade-card";el.innerHTML="<h3>"+s.pair+" / "+s.direction+"</h3><span class='badge "+(s.direction==="SHORT"?"short":"")+"'>"+s.direction+"</span> <span class='badge'>"+(s.status||"ACTIVE")+"</span><p>Entry: "+s.entry+" | SL: "+(s.sl||"-")+" | TP: "+(s.tp||"-")+"</p>"+(s.reason?"<p style='color:#e8bd64'><b>Why?</b> "+s.reason+"</p>":"")+(admin?'<button class="del-btn" onclick="deleteSignal(\''+s.id+'\')">🗑️ Delete Signal</button>':"");return el}
+function deleteSignal(id){if(!admin)return;if(!confirm("Delete this signal?"))return;if(db)db.ref("kot_signals/"+id).remove();else{allSignals=allSignals.filter(function(x){return String(x.id)!==String(id)});save("kot_new_signals",allSignals);render()}}
+function deleteResult(id){if(!admin)return;if(!confirm("Delete this result?"))return;if(db)db.ref("kot_results/"+id).remove();else{allResults=allResults.filter(function(x){return String(x.id)!==String(id)});save("kot_new_results",allResults);render()}}
+function deleteOneType(type){
+  if(!admin) return;
+  if(!confirm("Are you sure? "+type+" delete karanna da?")) return;
+  if(type==="signals"||type==="all"){ if(db)db.ref("kot_signals").remove(); else{allSignals=[];save("kot_new_signals",[])} }
+  if(type==="results"||type==="all"){ if(db)db.ref("kot_results").remove(); else{allResults=[];save("kot_new_results",[])} }
+  if(type==="media"||type==="all"){ if(db)db.ref("kot_media").remove(); else{allMedia=[];save("kot_media",[]);renderGallery()} }
+  if(type==="questions"||type==="all"){ if(db)db.ref("kot_questions").remove(); else{allQuestions=[];save("kot_ask",[]);renderAsk()} }
+  if(type==="notifications"||type==="all"){ if(db)db.ref("kot_notifications").remove(); else{allNotifs=[];save("kot_notifications",[]);renderNotif()} }
+  alert(type+" deleted!"); render();
+}
+function renderPerformance(){
+  const wins=allResults.filter(function(r){return r.status==="PROFIT"}); const losses=allResults.filter(function(r){return r.status==="LOSS"}); const comp=wins.length+losses.length;
+  function gp(v){const n=parseFloat(String(v||"0").replace(/,/g,"").replace("%",""));return Number.isFinite(n)?n:0}
+  const tp=wins.reduce(function(s,r){return s+gp(r.percentage)},0); const tl=losses.reduce(function(s,r){return s+gp(r.percentage)},0); const wr=comp?(wins.length/comp)*100:0; const net=tp-tl;
+  $("perfSignals").textContent=allSignals.length; $("perfActive").textContent=allSignals.filter(function(s){return s.status==="ACTIVE"}).length; $("perfWins").textContent=wins.length; $("perfLosses").textContent=losses.length; $("perfWinRate").textContent=wr.toFixed(1)+"%"; $("perfProfit").textContent=tp.toFixed(2)+"%"; $("perfLoss").textContent=tl.toFixed(2)+"%"; $("perfNet").textContent=(net>0?"+":"")+net.toFixed(2)+"%";
+}
+function render(){
+  renderLeaderboard(); updateBadges();
+  $("totalSignals").textContent=allSignals.length;
+  $("activeSignals").textContent=allSignals.filter(function(s){return s.status==="ACTIVE"}).length;
+  $("totalWins").textContent=allResults.filter(function(r){return r.status==="PROFIT"}).length;
+  $("totalLoss").textContent=allResults.filter(function(r){return r.status==="LOSS"}).length;
+  $("resultProfit").textContent=allResults.filter(function(r){return r.status==="PROFIT"}).length;
+  $("resultLoss").textContent=allResults.filter(function(r){return r.status==="LOSS"}).length;
+  if($("adminSignalCount")) $("adminSignalCount").textContent=allSignals.length;
+  if(allSignals.length) $("heroSignal").textContent="🔥 "+allSignals[0].pair+" "+allSignals[0].direction+" | Entry: "+allSignals[0].entry;
+  ["liveSignals","overviewSignals"].forEach(function(id){const box=$(id);if(!box)return;box.innerHTML="";if(!allSignals.length){box.innerHTML='<div class="empty">No signals yet.</div>';return}allSignals.slice(0,id==="overviewSignals"?3:20).forEach(function(s){box.appendChild(makeSignalCard(s))})});
+  const rows=$("historyRows"); if(rows){rows.innerHTML="";allSignals.forEach(function(s){const tr=document.createElement("tr");[s.pair,s.direction,s.entry,s.sl||"-",s.tp||"-",s.status||"ACTIVE",s.reason||"-"].forEach(function(v){const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});const td=document.createElement("td");td.innerHTML=admin?'<button class="del-btn" onclick="deleteSignal(\''+s.id+'\')">Delete</button>':"-";tr.appendChild(td);rows.appendChild(tr)})}
+  const rb=$("resultCards"); if(rb){rb.innerHTML="";if(!allResults.length)rb.innerHTML='<div class="empty">No results yet.</div>';allResults.forEach(function(r){const c=document.createElement("article");c.className="trade-card";c.innerHTML="<h3>"+r.pair+"</h3><span class='badge'>"+r.status+"</span><p>Result: "+(r.percentage||"-")+"</p>"+(admin?'<button class="del-btn" onclick="deleteResult(\''+r.id+'\')">Delete</button>':"");rb.appendChild(c)})}
+  renderPerformance(); renderJournal(); renderGallery();
+}
+
+function updateAdminUI(){
+  if(admin){ $("adminLoginFormBox").style.display="none"; $("adminDashboard").style.display="block"; $("adminStatusBadge").textContent="LOGGED IN AS ADMIN 👑"; }
+  else{ $("adminLoginFormBox").style.display="block"; $("adminDashboard").style.display="none"; $("adminStatusBadge").textContent="NOT LOGGED IN"; }
+  renderAsk(); renderGallery(); render();
+}
+$("adminForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if($("adminPass").value==="KUSAL2009"){ admin=true; $("adminMessage").textContent="✅ Admin login successful! Dashboard eka penawa."; $("adminMessage").style.color="#37e58b"; updateAdminUI(); }
+  else{ $("adminMessage").textContent="❌ Incorrect password."; $("adminMessage").style.color="#ff7783"; }
+});
+$("addNotif").addEventListener("submit",function(e){e.preventDefault();if(!admin)return;const f=Object.fromEntries(new FormData(e.target));const data={...f,date:new Date().toLocaleDateString()};if(db)db.ref("kot_notifications").push(data).catch(function(){allNotifs.unshift({...data,id:Date.now()+""});save("kot_notifications",allNotifs);renderNotif()});else{allNotifs.unshift({...data,id:Date.now()+""});save("kot_notifications",allNotifs);renderNotif()}e.target.reset();alert("Notification published!")});
+$("addSignal").addEventListener("submit",function(e){e.preventDefault();if(!admin)return;const f=Object.fromEntries(new FormData(e.target));if(db)db.ref("kot_signals").push(f).catch(function(){allSignals.unshift({...f,id:Date.now()+""});save("kot_new_signals",allSignals);render()});else{allSignals.unshift({...f,id:Date.now()+""});save("kot_new_signals",allSignals);render()}e.target.reset();alert("Signal published to ALL! ✅")});
+$("addResult").addEventListener("submit",function(e){e.preventDefault();if(!admin)return;const f=Object.fromEntries(new FormData(e.target));if(db)db.ref("kot_results").push(f).catch(function(){allResults.unshift({...f,id:Date.now()+""});save("kot_new_results",allResults);render()});else{allResults.unshift({...f,id:Date.now()+""});save("kot_new_results",allResults);render()}e.target.reset();alert("Result published!")});
+function logout(){admin=false;updateAdminUI();openTab("overview")}
+
+function authMsg(t,ok){const el=$("authMessage");el.textContent=t;el.className=ok?"auth-success":"auth-error"}
+function showLoginTab(){$("loginForm").style.display="block";$("signupForm").style.display="none";$("authTitleText").textContent="LOGIN";$("authSub").textContent="Login to access K Official Trading";$("tabLoginBtn").classList.remove("inactive");$("tabSignupBtn").classList.add("inactive");authMsg("")}
+function showSignupTab(){$("loginForm").style.display="none";$("signupForm").style.display="block";$("authTitleText").textContent="SIGN UP";$("authSub").textContent="Create your free KOT account";$("tabSignupBtn").classList.remove("inactive");$("tabLoginBtn").classList.add("inactive");authMsg("")}
+function updateUserUI(user){currentUser=user;if(user){const n=user.displayName||user.email.split("@")[0]||"Trader";$("topUserName").textContent=n;$("topUserEmail").textContent=user.email;$("userChip").style.display="flex";$("topAdminBadge").style.display=ADMIN_EMAILS.indexOf(user.email.toLowerCase())!==-1?"inline-block":"none";$("profileInfo").textContent="You are logged in.";$("profileDetails").style.display="block";$("profileName").textContent=n;$("profileEmail").textContent=user.email;$("profileRole").textContent=ADMIN_EMAILS.indexOf(user.email.toLowerCase())!==-1?"Admin 👑":"Member"}else{$("userChip").style.display="none";$("profileDetails").style.display="none";$("profileInfo").textContent="Please login."}}
+function enterKOT(){
+  introDismissed=true;
+  const intro=$("kotIntro"); const m=$("kotMusic"); if(m) m.pause();
+  if(intro){intro.classList.add("hide");setTimeout(function(){intro.style.display="none"},800)}
+  // 🔊 WELCOME VOICE EKA MEKEN ENNE
+  speakWelcome();
+  if(currentUser){$("authPage").style.display="none";document.body.classList.remove("kot-locked")}
+  else{$("authPage").style.display="flex";document.body.classList.add("kot-locked");showLoginTab()}
+}
+$("loginForm").addEventListener("submit",async function(e){e.preventDefault();authMsg("Logging in...");try{await auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPassword").value);authMsg("Login successful!",true)}catch(err){authMsg(err.message)}});
+$("signupForm").addEventListener("submit",async function(e){e.preventDefault();const name=$("signupName").value.trim();const email=$("signupEmail").value.trim();const pw=$("signupPassword").value;const cf=$("confirmPassword").value;if(pw!==cf){authMsg("Passwords do not match!");return}if(pw.length<6){authMsg("Password must be at least 6 characters!");return}authMsg("Creating account...");try{const r=await auth.createUserWithEmailAndPassword(email,pw);await r.user.updateProfile({displayName:name});authMsg("Account created! Welcome "+name,true);$("signupForm").reset()}catch(err){authMsg(err.message)}});
+$("forgotBtn").onclick=async function(){const email=$("loginEmail").value.trim();if(!email){authMsg("Enter email first.");return}try{await auth.sendPasswordResetEmail(email);authMsg("Reset email sent!",true)}catch(err){authMsg(err.message)}};
+if(auth){auth.onAuthStateChanged(function(user){updateUserUI(user);if(user&&introDismissed){$("authPage").style.display="none";document.body.classList.remove("kot-locked")}else if(!user&&introDismissed){$("authPage").style.display="flex";document.body.classList.add("kot-locked")}render()})}
+async function kotLogout(){try{if(auth)await auth.signOut()}catch(e){}updateUserUI(null);introDismissed=false;admin=false;updateAdminUI();$("authPage").style.display="none";const intro=$("kotIntro");if(intro){intro.style.display="flex";intro.classList.remove("hide")}document.body.classList.add("kot-locked");showLoginTab()}
+function toggleIntroSound(){const m=$("kotMusic");const b=$("soundBtn");if(m.paused){m.play().then(function(){b.textContent="♫ SOUND ON"}).catch(function(){alert("Music file check karanna")})}else{m.pause();b.textContent="♫ SOUND OFF"}}
+
+render(); calcRisk(); startQuiz(); renderPoll(); renderAsk(); renderGallery(); updateAdminUI();
+</script>
+</body>
+</html>
+---
+
+### Dan thiyena aluth dewal:
+Feature | Kohomada wada karanne
+**🔊 Welcome Voice** | `ENTER WEBSITE → 🔊` click karama *"Welcome to K Official Trading. 
+**🔊 Hear Welcome button** | Overview eke, Topbar eke, Sidebar eke thiyena button eken ayeth ahanna puluwan
+**Side Animation** | Paththaka text eka run wenawa + coins watila yanawa - kalin dunna eka thiyenawa
+**Admin Media / Q&A / Delete** | Okkoma thiyenawa
+### ⚠️ Voice eka enne naththam:
+
+1. Phone eke *Volume eka* wedi karanna, Silent mode eka off karanna
+2. Chrome eke site eke speaker icon eka allow karanna
+3. *ENTER WEBSITE* click karanna - open una gamanma voice eka enne na, click karama thamai enne (Browser rule eka)
+
+### Oya ge real voice eken oneda?
+
+Oya ge voice eken _"Welcome to K Official Trading"_ kiyala record karala `welcome.mp3` kiyala file ekak ewanna, mama eka me code ekata add karala dennam. Eka godak professional!
+
+Dan voice eka enawada kiyala balala kiyannako?
